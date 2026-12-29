@@ -26,7 +26,12 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Locate and configure Android SDK
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Configure Android SDK
         shell: bash
         run: |
           SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager -print -quit)
@@ -35,9 +40,6 @@ jobs:
             echo "Android SDK command-line tools not found."
             exit 1
           fi
-
-          echo "$(dirname "$SDKMANAGER")" >> "$GITHUB_PATH"
-          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
 
           yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
 
@@ -62,8 +64,7 @@ jobs:
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          chmod +x gradlew
-          ./gradlew --no-daemon assembleRelease
+          gradle --no-daemon assembleRelease
 
       - name: Upload release APK
         uses: actions/upload-artifact@v4
