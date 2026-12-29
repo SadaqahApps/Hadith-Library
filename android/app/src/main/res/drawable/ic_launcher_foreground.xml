@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer Andalusian ogee arch crest -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#D9B45A"
+        android:strokeWidth="3.5"
+        android:pathData="M54,20 C68,28 77,37 77,50 L77,76 C77,79 74,82 70,82 L38,82 C34,82 31,79 31,76 L31,50 C31,37 40,28 54,20 Z" />
+    <!-- Mosque dome & minaret silhouette inside arch -->
+    <path
+        android:fillColor="#D9B45A"
+        android:pathData="M54,32 C58,36 62,40 62,47 L62,56 L46,56 L46,47 C46,40 50,36 54,32 Z" />
+    <path
+        android:fillColor="#D9B45A"
+        android:pathData="M66,38 L69,38 L69,56 L66,56 Z M67.5,33 L69.5,38 L65.5,38 Z" />
+    <!-- Open Hadith book at base -->
+    <path
+        android:fillColor="#FBF5E6"
+        android:pathData="M34,62 C41,59 48,60 54,64 C60,60 67,59 74,62 L74,77 C67,74 60,75 54,79 C48,75 41,74 34,77 Z" />
+</vector>
