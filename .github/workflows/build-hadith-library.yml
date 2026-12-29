@@ -1,4 +1,5 @@
 
+
 name: Build Hadith Library APK
 
 on:
@@ -9,6 +10,7 @@ permissions:
 
 jobs:
   build:
+    name: Build Signed Android APK
     runs-on: ubuntu-latest
 
     steps:
@@ -24,22 +26,28 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Decode signing keystore
+      - name: Install Android SDK components
         run: |
-          echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 --decode > hadith-library-release.jks
+          sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Decode signing keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/hadith-library-release.jks"
 
       - name: Build signed release APK
         working-directory: android
         env:
-          ANDROID_KEYSTORE_PATH: ${{ github.workspace }}/hadith-library-release.jks
+          ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/hadith-library-release.jks
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
-          ./gradlew assembleRelease
+          ./gradlew --no-daemon assembleRelease
 
-      - name: Upload APK
+      - name: Upload release APK
         uses: actions/upload-artifact@v4
         with:
           name: SadaqahApps-Hadith-Library-Release-APK
@@ -47,6 +55,6 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Clean up signing key
+      - name: Clean up signing keystore
         if: always()
-        run: rm -f hadith-library-release.jks
+        run: rm -f "$RUNNER_TEMP/hadith-library-release.jks"
